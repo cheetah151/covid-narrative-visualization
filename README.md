@@ -25,10 +25,9 @@ Then open `http://localhost:8000/`.
 ## Files
 
 - `index.html` — semantic page structure and story controls
-- `css/style.css` — responsive visual design
-- `js/main.js` — D3 rendering, parameters, annotations, and triggers
-- `data/us-states.csv` — NYT state-level COVID-19 data
-- `essay.md` — English assignment essay
+- `style.css` — responsive visual design
+- `main.js` — D3 rendering, parameters, annotations, and triggers
+- `us-states.csv` — NYT state-level COVID-19 data
 
 ## Allowed libraries
 

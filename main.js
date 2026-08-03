@@ -658,7 +658,7 @@ function showLoadError(error) {
 
 async function initialize() {
   try {
-    const data = await d3.csv("data/us-states.csv", (row) => ({
+    const data = await d3.csv("us-states.csv", (row) => ({
       date: parseDate(row.date),
       state: row.state,
       fips: row.fips,
