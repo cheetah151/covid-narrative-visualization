@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An interactive D3 narrative about how the U.S. states with the largest COVID-19 death tolls followed different trajectories."
+    />
+    <title>Different Roads to the Same Toll</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#story">Skip to the visualization</a>
+
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">A D3 NARRATIVE VISUALIZATION</p>
+        <h1>Different Roads to the Same Toll</h1>
+        <p class="dek">
+          How the U.S. states with the largest COVID-19 death tolls arrived
+          there through very different timelines.
+        </p>
+      </div>
+      <div class="period-card" aria-label="Dataset period">
+        <span>NYT state-level data</span>
+        <strong id="dataset-period">Loading…</strong>
+      </div>
+    </header>
+
+    <main id="story" class="story-shell">
+      <nav class="scene-tabs" aria-label="Story scenes">
+        <button class="scene-tab is-active" data-scene="0" aria-current="step">
+          <span>01</span>
+          <strong>The final toll</strong>
+        </button>
+        <button class="scene-tab" data-scene="1">
+          <span>02</span>
+          <strong>The first shock</strong>
+        </button>
+        <button class="scene-tab" data-scene="2">
+          <span>03</span>
+          <strong>Later waves</strong>
+        </button>
+      </nav>
+
+      <section class="story-card" aria-labelledby="scene-title">
+        <aside class="narrative-panel">
+          <p id="scene-kicker" class="scene-kicker">SCENE 1 OF 3</p>
+          <h2 id="scene-title">The final count hides three different stories</h2>
+          <div id="scene-body" class="scene-body" aria-live="polite"></div>
+
+          <div id="scene-stat" class="scene-stat" aria-live="polite"></div>
+
+          <div id="explore-controls" class="explore-controls" hidden>
+            <label for="state-select">Focus on a state</label>
+            <select id="state-select">
+              <option value="All five">All five states</option>
+            </select>
+            <p>Choose a state to emphasize it while keeping the others for context.</p>
+          </div>
+
+          <div class="reading-key">
+            <span class="reading-key__mark" aria-hidden="true"></span>
+            <p id="interaction-hint">Hover or focus a bar to inspect its value.</p>
+          </div>
+        </aside>
+
+        <div class="visual-panel">
+          <div class="chart-heading">
+            <div>
+              <p id="chart-overline">CUMULATIVE REPORTED DEATHS</p>
+              <h3 id="chart-title">States with the largest final totals</h3>
+            </div>
+            <div id="legend" class="legend" aria-label="State color legend"></div>
+          </div>
+
+          <div id="chart-wrap" class="chart-wrap">
+            <svg
+              id="chart"
+              role="img"
+              aria-labelledby="chart-title chart-description"
+              viewBox="0 0 920 560"
+              preserveAspectRatio="xMidYMid meet"
+            ></svg>
+            <p id="chart-description" class="sr-only"></p>
+            <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="chart-footer">
+            <p id="axis-note">Totals as of the latest date in the dataset</p>
+            <p class="source-line">
+              Source:
+              <a
+                href="https://github.com/nytimes/covid-19-data"
+                target="_blank"
+                rel="noreferrer"
+              >The New York Times COVID-19 Data</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="story-controls">
+        <button id="back-button" class="nav-button nav-button--quiet" disabled>
+          <span aria-hidden="true">←</span> Back
+        </button>
+        <p id="scene-position" aria-live="polite">1 / 3</p>
+        <button id="next-button" class="nav-button">
+          Next scene <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Reported deaths are cumulative counts and may include later data
+        revisions. This visualization compares timing and totals, not individual
+        risk or policy effectiveness.
+      </p>
+      <p>Built with D3.js · Data through March 23, 2023</p>
+    </footer>
+
+    <noscript>This interactive story requires JavaScript.</noscript>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
